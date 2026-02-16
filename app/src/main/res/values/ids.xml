@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="seatGrid" type="id" />
+    <item name="btnBook" type="id" />
+    <item name="containerTickets" type="id" />
+    <item name="containerSnacks" type="id" />
+    <item name="btnSendTicket" type="id" />
+    <item name="imgPoster" type="id" />
+    <item name="tvTheater" type="id" />
+    <item name="tvHall" type="id" />
+    <item name="tvDate" type="id" />
+    <item name="tvTime" type="id" />
+    <item name="tvTotalPrice" type="id" />
+    <item name="headerLayout" type="id" />
+</resources>

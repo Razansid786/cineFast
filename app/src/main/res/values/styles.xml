@@ -1,0 +1,23 @@
+<resources>
+    <style name="SeatAvailable">
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:layout_margin">5dp</item>
+        <item name="android:background">@drawable/seat_available</item>
+    </style>
+
+    <style name="SeatBooked">
+    <item name="android:layout_width">30dp</item>
+    <item name="android:layout_height">30dp</item>
+    <item name="android:layout_margin">5dp</item>
+    <item name="android:background">@drawable/seat_booked</item>
+    </style>
+
+    <style name="SeatYours">
+    <item name="android:layout_width">30dp</item>
+    <item name="android:layout_height">30dp</item>
+    <item name="android:layout_margin">5dp</item>
+    <item name="android:background">@drawable/seat_yours</item>
+    </style>
+</resources>
+
