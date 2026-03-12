@@ -1,41 +1,30 @@
 package com.example.cinefast;
 
 import android.os.Bundle;
-import android.content.Intent;
-import android.os.Handler;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-import android.widget.ImageView;
+import androidx.fragment.app.Fragment;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-    ImageView main_logo;
-    Animation logo;
-
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        main_logo = findViewById(R.id.image_logo);
+        setContentView(R.layout.mainactivity);
 
-        applyanimation();
-        movetoonboarding();
+        if (savedInstanceState == null) {
+            loadFragment(new HomeFrag());
+        }
     }
 
-    private void applyanimation() {
-        logo = AnimationUtils.loadAnimation(this, R.anim.logo);
-        main_logo.startAnimation(logo);
-    }
-
-    private void movetoonboarding() {
-        new Handler().postDelayed(() -> {
-            startActivity(new Intent(MainActivity.this, Onboarding.class));
-            finish();
-        }, 5000);
-
-
+    private void loadFragment(Fragment fragment) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .addToBackStack(null)
+                .commit();
     }
 }
+

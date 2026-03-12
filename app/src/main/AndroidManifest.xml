@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CineFast">
         <activity
-            android:name=".MainActivity"
+            android:name=".start"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -23,21 +23,12 @@
 
         <activity android:name=".Onboarding"
             android:exported="true">
-
         </activity>
 
-        <activity android:name=".Movies"
+        <activity android:name=".MainActivity"
             android:exported="true">
         </activity>
-        <activity android:name=".ChooseSeat"
-            android:exported="true">
-        </activity>
-        <activity android:name=".OrderDetails"
-            android:exported="true">
-        </activity>
-        <activity android:name=".Snacks"
-            android:exported="true">
-        </activity>
+
 
     </application>
 
