@@ -1,0 +1,55 @@
+{
+  "now_showing": [
+    {
+      "name": "The Dark Knight",
+      "genre": "Action",
+      "duration": "152 min",
+      "url": "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+      "posterName": "thedarkknight"
+    },
+    {
+      "name": "Inception",
+      "genre": "Sci-fi",
+      "duration": "148 min",
+      "url": "https://www.youtube.com/watch?v=YoHD9XEInc0",
+      "posterName": "inception"
+    },
+    {
+      "name": "Interstellar",
+      "genre": "Sci-fi",
+      "duration": "169 min",
+      "url": "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+      "posterName": "interstellar"
+    },
+    {
+      "name": "The Shawshank Redemption",
+      "genre": "Drama",
+      "duration": "142 min",
+      "url": "https://www.youtube.com/watch?v=PLl99DlL6b4",
+      "posterName": "shawshank"
+    }
+  ],
+  "coming_soon": [
+    {
+      "name": "Dune Part 3",
+      "genre": "Sci-fi",
+      "duration": "TBA",
+      "url": "https://www.youtube.com/watch?v=n9xhJrPXop4",
+      "posterName": "dune"
+    },
+    {
+      "name": "The Odyssey",
+      "genre": "Action",
+      "duration": "TBA",
+      "url": "https://www.youtube.com/watch?v=Mzw2ttJD2qQ",
+      "posterName": "odyssey"
+    },
+    {
+      "name": "Spider-Man: Brand New Day",
+      "genre": "Fantasy",
+      "duration": "TBA",
+      "url": "https://www.youtube.com/watch?v=aBlsrtxuwss",
+      "posterName": "spiderman"
+    }
+  ]
+}

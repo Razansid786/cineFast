@@ -63,7 +63,6 @@ public class HomeFragment extends Fragment {
         String movieName = prefs.getString("movie_name", null);
 
         if (movieName == null) {
-            // no booking found
             new androidx.appcompat.app.AlertDialog.Builder(getActivity())
                     .setTitle("Last Booking")
                     .setMessage("No previous booking found.")

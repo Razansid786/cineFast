@@ -1,15 +1,10 @@
 package com.example.cinefast;
 
-import android.annotation.SuppressLint;
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
-import androidx.fragment.app.Fragment;
-
 import android.util.Pair;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,14 +13,22 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
+import androidx.fragment.app.Fragment;
+
 import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
+import java.util.Locale;
 
 public class SeatSelectionFragment extends Fragment {
 
-    TextView tvMovieName;
+    TextView tvMovieName, tvDate, tvTime;
+    LinearLayout layoutDatePicker, layoutTimePicker;
     CardView btnBack;
     LinearLayout seatGrid;
     MaterialButton btnBook, btnSnacks;
@@ -38,16 +41,13 @@ public class SeatSelectionFragment extends Fragment {
 
     int seatCount = 0;
     int seatPrice = 16;
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-    }
+    
+    String selectedDate = "";
+    String selectedTime = "";
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_seat_selection, container, false);
     }
 
@@ -58,42 +58,66 @@ public class SeatSelectionFragment extends Fragment {
         button_action();
     }
 
+    private void setupPickers() {
+        layoutDatePicker.setOnClickListener(v -> {
+            Calendar calendar = Calendar.getInstance();
+            int year = calendar.get(Calendar.YEAR);
+            int month = calendar.get(Calendar.MONTH);
+            int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+            DatePickerDialog datePickerDialog = new DatePickerDialog(getContext(),
+                    (view, year1, month1, dayOfMonth) -> {
+                        selectedDate = String.format(Locale.getDefault(), "%02d.%02d.%d", dayOfMonth, month1 + 1, year1);
+                        tvDate.setText(selectedDate);
+                        tvDate.setTextColor(getResources().getColor(android.R.color.white));
+                    }, year, month, day);
+            datePickerDialog.show();
+        });
+
+        layoutTimePicker.setOnClickListener(v -> {
+            Calendar calendar = Calendar.getInstance();
+            int hour = calendar.get(Calendar.HOUR_OF_DAY);
+            int minute = calendar.get(Calendar.MINUTE);
+
+            TimePickerDialog timePickerDialog = new TimePickerDialog(getContext(),
+                    (view, hourOfDay, minute1) -> {
+                        selectedTime = String.format(Locale.getDefault(), "%02d:%02d", hourOfDay, minute1);
+                        tvTime.setText(selectedTime);
+                        tvTime.setTextColor(getResources().getColor(android.R.color.white));
+                    }, hour, minute, true);
+            timePickerDialog.show();
+        });
+    }
+
     private void disableAllSeats() {
-        for (int i = 0; i< seatGrid.getChildCount(); i++) {
+        for (int i = 0; i < seatGrid.getChildCount(); i++) {
             View child = seatGrid.getChildAt(i);
             if (child instanceof LinearLayout) {
                 LinearLayout row = (LinearLayout) child;
                 for (int j = 0; j < row.getChildCount(); j++) {
                     row.getChildAt(j).setClickable(false);
-                    row.getChildAt(j).setAlpha(0.4f); // dim the seats
+                    row.getChildAt(j).setAlpha(0.4f);
                 }
             }
         }
     }
 
-    @SuppressLint("SetTextI18n")
     private void showComingSoonButtons(String trailer) {
         btnBook.setText("Coming Soon");
-        btnBook.setVisibility(View.VISIBLE);
         btnBook.setEnabled(false);
 
         btnSnacks.setText("Watch Trailer");
-        btnSnacks.setVisibility(View.VISIBLE);
-        btnSnacks.setOnClickListener(v->{
+        btnSnacks.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(trailer));
             startActivity(intent);
         });
-        btnBack.setOnClickListener(v -> {
-            getActivity().getSupportFragmentManager().popBackStack();
-        });
-
     }
 
     public void button_action() {
-
         if (isComingSoon) return;
 
-        // seat click logic
+        setupPickers();
+
         for (int i = 0; i < seatGrid.getChildCount(); i++) {
             View child = seatGrid.getChildAt(i);
             if (child instanceof LinearLayout) {
@@ -113,58 +137,65 @@ public class SeatSelectionFragment extends Fragment {
         }
 
         btnBook.setOnClickListener(v -> {
-            if (selectedSeats.isEmpty()) {
-                Toast.makeText(getActivity(), "Select at least 1 seat",
-                        Toast.LENGTH_SHORT).show();
-                return;
+            if (validateSelection()) {
+                ArrayList<String> seatList = new ArrayList<>();
+                for (Pair<String, Integer> seat : selectedSeats) {
+                    seatList.add("Row " + seat.first + ", Seat " + seat.second);
+                }
+
+                int seatTotal = seatCount * seatPrice;
+
+                ((MainActivity) getActivity()).navigateToTicketSummary(
+                        movieName,
+                        moviePoster,
+                        seatList,
+                        seatCount,
+                        (double) seatTotal,
+                        "None",
+                        selectedDate,
+                        selectedTime
+                );
             }
-
-            ArrayList<String> seatList = new ArrayList<>();
-            for (Pair<String, Integer> seat : selectedSeats) {
-                seatList.add("Row " + seat.first + ", Seat " + seat.second);
-            }
-
-            int seatTotal = seatCount * seatPrice;
-
-            Toast.makeText(getActivity(), "Booking Confirmed!",
-                    Toast.LENGTH_SHORT).show();
-
-            ((MainActivity) getActivity()).navigateToTicketSummary(
-                    movieName,
-                    moviePoster,
-                    seatList,
-                    seatCount,
-                    seatTotal,
-                    ""   // no snacks
-            );
         });
 
         btnSnacks.setOnClickListener(v -> {
-            if (selectedSeats.isEmpty()) {
-                Toast.makeText(getActivity(), "Select at least 1 seat",
-                        Toast.LENGTH_SHORT).show();
-                return;
+            if (validateSelection()) {
+                ArrayList<String> seatList = new ArrayList<>();
+                for (Pair<String, Integer> seat : selectedSeats) {
+                    seatList.add("Row " + seat.first + ", Seat " + seat.second);
+                }
+
+                int seatTotal = seatCount * seatPrice;
+
+                ((MainActivity) getActivity()).navigateToSnacks(
+                        movieName,
+                        moviePoster,
+                        seatList,
+                        seatCount,
+                        seatTotal,
+                        selectedDate,
+                        selectedTime
+                );
             }
-
-            ArrayList<String> seatList = new ArrayList<>();
-            for (Pair<String, Integer> seat : selectedSeats) {
-                seatList.add("Row " + seat.first + ", Seat " + seat.second);
-            }
-
-            int seatTotal = seatCount * seatPrice;
-
-            ((MainActivity) getActivity()).navigateToSnacks(
-                    movieName,
-                    moviePoster,
-                    seatList,
-                    seatCount,
-                    seatTotal
-            );
         });
 
-        btnBack.setOnClickListener(v -> {
-            getActivity().getSupportFragmentManager().popBackStack();
-        });
+        btnBack.setOnClickListener(v -> getActivity().getSupportFragmentManager().popBackStack());
+    }
+    
+    private boolean validateSelection() {
+        if (selectedDate.isEmpty()) {
+            Toast.makeText(getActivity(), "Please select a date", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        if (selectedTime.isEmpty()) {
+            Toast.makeText(getActivity(), "Please select a time", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        if (selectedSeats.isEmpty()) {
+            Toast.makeText(getActivity(), "Select at least 1 seat", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        return true;
     }
 
     public void toggle_seat(View seat, int row, int col) {
@@ -189,19 +220,22 @@ public class SeatSelectionFragment extends Fragment {
     }
 
     private void init(View view) {
-
         tvMovieName = view.findViewById(R.id.tvMovieName);
+        tvDate = view.findViewById(R.id.tvDate);
+        tvTime = view.findViewById(R.id.tvTime);
+        layoutDatePicker = view.findViewById(R.id.layoutDatePicker);
+        layoutTimePicker = view.findViewById(R.id.layoutTimePicker);
         btnBack = view.findViewById(R.id.btnBack);
         btnBook = view.findViewById(R.id.btnBook);
         btnSnacks = view.findViewById(R.id.btnSnacks);
         seatGrid = view.findViewById(R.id.seatGrid);
 
-        assert getArguments() != null;
-        movieName = getArguments().getString("movie_name");
-        trailerUrl = getArguments().getString("movie_trailer");
-        isComingSoon = getArguments().getBoolean("is_coming_soon");
-        moviePoster = getArguments().getInt("movie_poster");
-
+        if (getArguments() != null) {
+            movieName = getArguments().getString("movie_name");
+            trailerUrl = getArguments().getString("movie_trailer");
+            isComingSoon = getArguments().getBoolean("is_coming_soon");
+            moviePoster = getArguments().getInt("movie_poster");
+        }
 
         tvMovieName.setText(movieName);
 
@@ -216,12 +250,7 @@ public class SeatSelectionFragment extends Fragment {
 
         if (isComingSoon) {
             disableAllSeats();
-
-            btnBook.setVisibility(View.GONE);
-            btnSnacks.setVisibility(View.GONE);
-
             showComingSoonButtons(trailerUrl);
         }
-
     }
 }

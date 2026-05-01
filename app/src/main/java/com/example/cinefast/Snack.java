@@ -5,13 +5,14 @@ public class Snack {
     private double price;
     private String detail;
     private int imageResId;
+    private String imageName; // For SQLite image storage as string
     private int quantity;
 
-    public Snack(String name, double price,String detail, int imageResId) {
+    public Snack(String name, String detail, double price, String imageName) {
         this.name = name;
-        this.price = price;
         this.detail = detail;
-        this.imageResId = imageResId;
+        this.price = price;
+        this.imageName = imageName;
         this.quantity = 0;
     }
 
@@ -33,6 +34,14 @@ public class Snack {
 
     public int getImageResId() {
         return imageResId;
+    }
+
+    public void setImageResId(int imageResId) {
+        this.imageResId = imageResId;
+    }
+
+    public String getImageName() {
+        return imageName;
     }
 
     public void setQuantity(int quantity) {

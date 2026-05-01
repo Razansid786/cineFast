@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/SeatSelectionFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/SeatSelectionFragment"
     tools:context=".SeatSelectionFragment">
+
     <androidx.constraintlayout.widget.ConstraintLayout
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#050505"
@@ -23,12 +24,12 @@
             app:cardElevation="0dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
+
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:src="@drawable/leftbutton"
-                />
+                android:src="@drawable/leftbutton" />
         </androidx.cardview.widget.CardView>
 
         <TextView
@@ -89,19 +90,19 @@
             android:id="@+id/lineTop"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="24dp"
             android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="24dp"
             android:background="#33FFFFFF"
-            app:layout_constraintTop_toBottomOf="@+id/layoutTags"/>
+            app:layout_constraintTop_toBottomOf="@+id/layoutTags" />
 
         <LinearLayout
             android:id="@+id/infoContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingVertical="12dp"
-            android:paddingHorizontal="16dp"
             android:baselineAligned="false"
             android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
             app:layout_constraintTop_toBottomOf="@+id/lineTop">
 
             <LinearLayout
@@ -109,79 +110,96 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1.2"
                 android:orientation="vertical">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/theater"
-                    android:textSize="10sp"
-                    android:textColor="#80FFFFFF"/>
+                    android:textColor="#80FFFFFF"
+                    android:textSize="10sp" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/stars_90_mall"
-                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
                     android:textSize="11sp"
-                    android:textColor="@android:color/white"/>
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="0.6"
                 android:orientation="vertical">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/hall"
-                    android:textSize="10sp"
-                    android:textColor="#80FFFFFF"/>
+                    android:textColor="#80FFFFFF"
+                    android:textSize="10sp" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/_1st"
-                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
                     android:textSize="11sp"
-                    android:textColor="@android:color/white"/>
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
+                android:id="@+id/layoutDatePicker"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
                 android:orientation="vertical">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/date"
-                    android:textSize="10sp"
-                    android:textColor="#80FFFFFF"/>
+                    android:text="Select Date"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="10sp" />
+
                 <TextView
                     android:id="@+id/tvDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/_13_04_2025"
-                    android:textStyle="bold"
+                    android:text="Choose Date"
+                    android:textColor="@color/primaryRed"
                     android:textSize="11sp"
-                    android:textColor="@android:color/white"/>
+                    android:textStyle="bold" />
             </LinearLayout>
+
             <LinearLayout
+                android:id="@+id/layoutTimePicker"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="0.8"
+                android:clickable="true"
+                android:focusable="true"
                 android:gravity="end"
                 android:orientation="vertical">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/time"
-                    android:textSize="10sp"
-                    android:textColor="#80FFFFFF"/>
+                    android:text="Select Time"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="10sp" />
+
                 <TextView
                     android:id="@+id/tvTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/_22_15"
-                    android:textStyle="bold"
+                    android:text="Choose Time"
+                    android:textColor="@color/primaryRed"
                     android:textSize="11sp"
-                    android:textColor="@android:color/white"/>
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
@@ -191,7 +209,7 @@
             android:layout_height="1dp"
             android:layout_marginHorizontal="16dp"
             android:background="#33FFFFFF"
-            app:layout_constraintTop_toBottomOf="@+id/infoContainer"/>
+            app:layout_constraintTop_toBottomOf="@+id/infoContainer" />
 
         <View
             android:id="@+id/screenArc"
@@ -202,6 +220,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/lineBottom" />
+
         <LinearLayout
             android:id="@+id/seatGrid"
             android:layout_width="wrap_content"
@@ -217,13 +236,55 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:orientation="horizontal">
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_booked" android:layout_marginEnd="6dp" android:tag="BOOKED"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="30dp"/> <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_booked" android:layout_marginEnd="6dp" android:tag="BOOKED"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available"/>
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_booked"
+                    android:tag="BOOKED" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="30dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_booked"
+                    android:tag="BOOKED" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/seat_available" />
             </LinearLayout>
 
             <LinearLayout
@@ -231,14 +292,55 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:orientation="horizontal">
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_booked" android:layout_marginEnd="6dp" android:tag="BOOKED"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="30dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_booked" android:layout_marginEnd="6dp" android:tag="BOOKED"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available"/>
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_booked"
+                    android:tag="BOOKED" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="30dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_booked"
+                    android:tag="BOOKED" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/seat_available" />
             </LinearLayout>
 
 
@@ -247,14 +349,53 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:orientation="horizontal">
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="30dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available"/>
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="30dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/seat_available" />
             </LinearLayout>
 
 
@@ -263,14 +404,55 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:orientation="horizontal">
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_booked" android:layout_marginEnd="6dp" android:tag="BOOKED"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="30dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_booked" android:tag="BOOKED"/>
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_booked"
+                    android:tag="BOOKED" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="30dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/seat_booked"
+                    android:tag="BOOKED" />
             </LinearLayout>
 
 
@@ -279,14 +461,53 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:orientation="horizontal">
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="30dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available"/>
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="30dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/seat_available" />
             </LinearLayout>
 
             <LinearLayout
@@ -294,14 +515,53 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:orientation="horizontal">
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="30dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available"/>
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="30dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/seat_available" />
             </LinearLayout>
 
 
@@ -310,14 +570,53 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:orientation="horizontal">
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="30dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available"/>
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="30dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/seat_available" />
             </LinearLayout>
 
 
@@ -326,16 +625,54 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:orientation="horizontal">
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="30dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available" android:layout_marginEnd="6dp"/>
-                <View android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/seat_available"/>
-            </LinearLayout>
 
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="30dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/seat_available" />
+
+                <View
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/seat_available" />
+            </LinearLayout>
 
 
         </LinearLayout>
@@ -349,14 +686,49 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/seatGrid">
 
-            <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/seat_booked" android:layout_gravity="center"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/booked" android:textColor="@android:color/white" android:textSize="12sp" android:layout_marginStart="6dp" android:layout_marginEnd="16dp"/>
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_gravity="center"
+                android:background="@drawable/seat_booked" />
 
-            <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/seat_yours" android:layout_gravity="center"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/yours" android:textColor="@android:color/white" android:textSize="12sp" android:layout_marginStart="6dp" android:layout_marginEnd="16dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="16dp"
+                android:text="@string/booked"
+                android:textColor="@android:color/white"
+                android:textSize="12sp" />
 
-            <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/seat_available" android:layout_gravity="center"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/available" android:textColor="@android:color/white" android:textSize="12sp" android:layout_marginStart="6dp"/>
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_gravity="center"
+                android:background="@drawable/seat_yours" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="16dp"
+                android:text="@string/yours"
+                android:textColor="@android:color/white"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_gravity="center"
+                android:background="@drawable/seat_available" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="@string/available"
+                android:textColor="@android:color/white"
+                android:textSize="12sp" />
 
         </LinearLayout>
 
@@ -372,27 +744,27 @@
                 android:id="@+id/btnBook"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
-                android:layout_weight="1"
                 android:layout_marginEnd="12dp"
+                android:layout_weight="1"
                 android:text="@string/book_seats"
-                android:textColor="@android:color/white"
                 android:textAllCaps="false"
+                android:textColor="@android:color/white"
                 android:textSize="16sp"
                 app:backgroundTint="#D32F2F"
-                app:cornerRadius="24dp"/>
+                app:cornerRadius="24dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSnacks"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
-                android:layout_weight="1"
                 android:layout_marginStart="12dp"
+                android:layout_weight="1"
                 android:text="@string/proceed_to_snacks"
-                android:textColor="@android:color/black"
                 android:textAllCaps="false"
+                android:textColor="@android:color/black"
                 android:textSize="14sp"
                 app:backgroundTint="@android:color/white"
-                app:cornerRadius="24dp"/>
+                app:cornerRadius="24dp" />
 
         </LinearLayout>
 

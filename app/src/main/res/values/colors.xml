@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primaryRed">#FF0000</color>
+    <color name="primaryColor">#D32F2F</color>
+    <color name="inputBackground">#2A2A2A</color>
+    <color name="cardGrey">#1E1E1E</color>
+    <color name="cardColor">#1E1E1E</color>
+    <color name="linkBlue">#00A3FF</color>
+    <color name="grayText">#80FFFFFF</color>
+    <color name="backgroundColor">#000000</color>
 </resources>
